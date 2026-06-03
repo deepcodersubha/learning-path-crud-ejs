@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> | ShopStack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="/products" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="36" height="36" rx="12" stroke="currentColor" stroke-width="4"/>
+            <path d="M16 24h16M24 16v16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>ShopStack</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <% if (user) { %>
+          <a href="/products" class="nav-link <%= currentPath === '/products' ? 'active' : '' %>">Products</a>
+          <span class="nav-user">Hi, <%= user.name %></span>
+          <form action="/logout" method="POST">
+            <button class="btn btn-outline" type="submit">Logout</button>
+          </form>
+        <% } else { %>
+          <a href="/login" class="nav-link">Login</a>
+          <a href="/register" class="btn btn-primary">Register</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <div class="container">
+      <% if (success_msg && success_msg.length) { %>
+        <div class="alert alert-success"><%= success_msg[0] %></div>
+      <% } %>
+      <% if (error_msg && error_msg.length) { %>
+        <div class="alert alert-error"><%= error_msg[0] %></div>
+      <% } %>
+    </div>
+    <%- body %>
+  </main>
+</body>
+</html>

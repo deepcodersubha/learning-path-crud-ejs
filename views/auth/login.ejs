@@ -1,0 +1,23 @@
+<section class="auth-section">
+  <div class="container auth-container">
+    <div class="auth-card">
+      <p class="eyebrow">Authentication</p>
+      <h1>Welcome back</h1>
+      <p class="auth-copy">Log in to browse products, search items, and use filters with pagination.</p>
+
+      <form action="/login" method="POST" class="auth-form">
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" placeholder="you@example.com" value="<%= formData.email || '' %>" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" name="password" placeholder="Enter your password" required />
+        </label>
+        <button class="btn btn-primary btn-block" type="submit">Login</button>
+      </form>
+
+      <p class="auth-switch">Don't have an account? <a href="/register">Create one</a></p>
+    </div>
+  </div>
+</section>

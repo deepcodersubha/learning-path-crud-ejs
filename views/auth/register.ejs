@@ -1,0 +1,31 @@
+<section class="auth-section">
+  <div class="container auth-container">
+    <div class="auth-card">
+      <p class="eyebrow">Authentication</p>
+      <h1>Create account</h1>
+      <p class="auth-copy">Register once, then access the protected products page with search and filters.</p>
+
+      <form action="/register" method="POST" class="auth-form">
+        <label>
+          <span>Name</span>
+          <input type="text" name="name" placeholder="Your name" value="<%= formData.name || '' %>" required />
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" placeholder="you@example.com" value="<%= formData.email || '' %>" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" name="password" placeholder="Minimum 6 characters" required />
+        </label>
+        <label>
+          <span>Confirm password</span>
+          <input type="password" name="confirmPassword" placeholder="Repeat password" required />
+        </label>
+        <button class="btn btn-primary btn-block" type="submit">Register</button>
+      </form>
+
+      <p class="auth-switch">Already have an account? <a href="/login">Login here</a></p>
+    </div>
+  </div>
+</section>
